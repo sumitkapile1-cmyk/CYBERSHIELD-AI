@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { CyberLink, useCyberNavigate } from './CyberTransition';
 import {
   BookOpen,
   Bot,
@@ -30,7 +31,7 @@ export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', childre
   const [mobileDrawer, setMobileDrawer] = useState(false);
   const { user, logout } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
+  const navigate = useCyberNavigate();
 
   const mobileLinks = [
     { to: '/dashboard', label: 'Security Hub', icon: LayoutDashboard },
@@ -53,20 +54,20 @@ export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', childre
 
       {/* Mobile Top Header */}
       <header className="lg:hidden sticky top-0 z-40 border-b border-cyan-500/20 bg-[#050a16]/90 backdrop-blur-xl px-4 h-14 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
+        <CyberLink to="/" className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-cyan-400" />
           <span className="font-display font-bold text-sm tracking-wider">
             CYBERSHIELD <span className="text-cyan-400">AI</span>
           </span>
-        </Link>
+        </CyberLink>
         <div className="flex items-center gap-2">
           {!user && (
-            <Link
+            <CyberLink
               to="/login"
               className="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-xs text-cyan-300 font-semibold"
             >
               Sign In
-            </Link>
+            </CyberLink>
           )}
           <button
             type="button"
@@ -86,7 +87,7 @@ export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', childre
               const Icon = item.icon;
               const active = location.pathname === item.to;
               return (
-                <Link
+                <CyberLink
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileDrawer(false)}
@@ -98,7 +99,7 @@ export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', childre
                 >
                   <Icon className="w-4 h-4" />
                   {item.label}
-                </Link>
+                </CyberLink>
               );
             })}
             {user && (

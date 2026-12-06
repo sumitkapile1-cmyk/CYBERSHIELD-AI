@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { Bot, LayoutDashboard, Link2, MessageSquareWarning, ShieldAlert } from 'lucide-react';
+import { useCyberNavigate } from './CyberTransition';
 
 const DOCK_TABS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -12,7 +13,7 @@ const DOCK_TABS = [
 
 export function CyberNotchDock() {
   const location = useLocation();
-  const navigate = useNavigate();
+  const navigate = useCyberNavigate();
   const barRef = useRef(null);
   const bubbleRef = useRef(null);
 

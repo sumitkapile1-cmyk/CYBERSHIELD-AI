@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { CyberLink, useCyberNavigate } from './CyberTransition';
 import {
   BookOpen,
   Bot,
@@ -22,7 +23,7 @@ import { useAuth } from '../hooks/useAuth';
 export function CyberSidebar({ open, setOpen, alertBadge = 0 }) {
   const { user, logout } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
+  const navigate = useCyberNavigate();
   const [filterText, setFilterText] = useState('');
 
   const navItems = useMemo(() => {
@@ -61,13 +62,13 @@ export function CyberSidebar({ open, setOpen, alertBadge = 0 }) {
   return (
     <aside className={`cyber-sidebar hidden lg:flex ${open ? 'open' : ''}`} aria-label="Workspace sidebar">
       <div className="relative flex items-center min-h-[44px]">
-        <Link
+        <CyberLink
           to="/"
           className="w-9 h-9 flex-none grid place-items-center rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold text-sm hover:border-cyan-300 transition"
           title="CYBERSHIELD AI Home"
         >
           {user ? initial : <ShieldCheck className="w-4 h-4" />}
-        </Link>
+        </CyberLink>
         {open && (
           <div className="ml-3 overflow-hidden">
             <p className="text-xs font-mono-cyber font-bold tracking-wider text-cyan-300 truncate">
@@ -116,7 +117,7 @@ export function CyberSidebar({ open, setOpen, alertBadge = 0 }) {
           const Icon = item.icon;
           const isActive = location.pathname === item.to;
           return (
-            <Link
+            <CyberLink
               key={item.to}
               to={item.to}
               className={`cyber-nav-item ${isActive ? 'active' : ''}`}
@@ -126,7 +127,7 @@ export function CyberSidebar({ open, setOpen, alertBadge = 0 }) {
               {item.badge != null && (
                 <span className="cyber-sidebar-badge">{item.badge}</span>
               )}
-            </Link>
+            </CyberLink>
           );
         })}
       </nav>

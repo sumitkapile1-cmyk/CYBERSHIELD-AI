@@ -131,258 +131,399 @@
 }
 
 /* ============================================================================
-   1. AUTH DIAGONAL CURTAIN CARD (Adapted from auth_login_register_code.zip)
-   Themed for CYBERSHIELD AI Hacker Obsidian + Neon Cyan/Emerald/Purple
+   1. CSS-LOGIN-20 HACKER EDITION (Replaces old auth card; mobile responsive)
    ============================================================================ */
-.cyber-border-shell {
+.cs-login-shell {
   width: 100%;
-  max-width: 820px;
+  max-width: 740px;
   padding: 1.5px;
   border-radius: 22px;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.8), rgba(139, 92, 246, 0.65) 48%, rgba(16, 185, 129, 0.45));
-  box-shadow: 0 28px 65px -20px rgba(34, 211, 238, 0.28), 0 0 45px -15px rgba(139, 92, 246, 0.25);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.72), rgba(139, 92, 246, 0.65) 50%, rgba(16, 185, 129, 0.45));
+  box-shadow: 0 28px 65px -20px rgba(34, 211, 238, 0.25), 0 0 45px -15px rgba(139, 92, 246, 0.25);
 }
 
-.cyber-auth-card {
+.cs-login-card {
   position: relative;
+  display: flex;
+  align-items: stretch;
   width: 100%;
-  height: 495px;
-  background: #070b15;
+  height: 470px;
   border-radius: 20.5px;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.cyber-curved-shape,
-.cyber-curved-shape2 {
-  position: absolute;
-  width: 900px;
-  pointer-events: none;
-}
-
-.cyber-curved-shape {
-  right: -10px;
-  top: -10px;
-  height: 620px;
-  background: linear-gradient(135deg, #020617 0%, #0f172a 52%, #1e1b4b 100%);
-  border-bottom: 1.5px solid rgba(34, 211, 238, 0.75);
-  box-shadow: 0 0 32px rgba(34, 211, 238, 0.22);
-  transform-origin: bottom right;
-  transform: rotate(10deg) skewY(40deg);
-  transition: transform 0.9s var(--ease-curtain) 0.3s;
-  z-index: 2;
-}
-
-.cyber-auth-card.active .cyber-curved-shape {
-  transform: rotate(0deg) skewY(0deg);
-  transition-delay: 0.1s;
-}
-
-.cyber-curved-shape2 {
-  left: 195px;
-  top: 100%;
-  height: 680px;
   background: #070b15;
-  border-top: 1.5px solid transparent;
-  transform-origin: bottom left;
-  transform: rotate(0deg) skewY(0deg);
-  transition: transform 0.9s var(--ease-curtain) 0.1s, border-color 0.3s ease;
-  z-index: 3;
+  color: #cbd5e1;
 }
 
-.cyber-auth-card.active .cyber-curved-shape2 {
-  border-top-color: rgba(16, 185, 129, 0.75);
-  transform: rotate(-11deg) skewY(-41deg);
-  transition-delay: 0.3s;
-}
-
-.cyber-form-box,
-.cyber-info-content {
-  position: absolute;
-  top: 0;
-  height: 100%;
+.cs-card-nav {
+  position: relative;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  transition: opacity 0.45s ease, transform 0.55s var(--ease-curtain);
+  width: 104px;
+  flex-shrink: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-right: 1px solid rgba(34, 211, 238, 0.14);
 }
 
-.cyber-form-box {
-  width: 50%;
-  z-index: 5;
+.cs-card-nav li {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
 }
 
-.cyber-form-box.login {
+.cs-card-nav .cs-active-bar {
+  position: absolute;
+  top: 33.33%;
   left: 0;
-  padding: 0 44px 0 40px;
-  transition-delay: 0.35s;
-}
-
-.cyber-auth-card.active .cyber-form-box.login {
-  opacity: 0;
-  transform: translateX(-32px);
-  pointer-events: none;
-  transition-delay: 0s;
-}
-
-.cyber-form-box.register {
-  right: 0;
-  padding: 0 40px 0 48px;
-  opacity: 0;
-  transform: translateX(32px);
+  height: 33.33%;
+  transition: top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
-.cyber-auth-card.active .cyber-form-box.register {
-  opacity: 1;
-  transform: translateX(0);
-  pointer-events: auto;
-  transition-delay: 0.35s;
+.cs-login-card.is-signup .cs-card-nav .cs-active-bar {
+  top: 66.66%;
 }
 
-.cyber-input-box {
-  position: relative;
-  height: 48px;
-  margin-top: 15px;
+.cs-card-nav .cs-active-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 5px;
+  height: 58px;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  background: linear-gradient(180deg, #22d3ee, #8b5cf6);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
 }
 
-.cyber-input-box input {
+.cs-nav-btn {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
   background: transparent;
-  border: none;
-  outline: none;
-  border-bottom: 1.5px solid rgba(148, 163, 184, 0.28);
-  padding: 15px 0 4px;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: #f8fafc;
-  transition: border-color 0.3s ease;
+  border: 0;
+  color: #64748b;
+  transition: color 0.3s ease, opacity 0.3s ease;
 }
 
-.cyber-input-box input:focus,
-.cyber-input-box input:not(:placeholder-shown) {
-  border-bottom-color: #22d3ee;
-}
-
-.cyber-input-box input:-webkit-autofill,
-.cyber-input-box input:-webkit-autofill:hover,
-.cyber-input-box input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #070b15 inset !important;
-  -webkit-text-fill-color: #f8fafc !important;
-  caret-color: #22d3ee;
-  transition: background-color 9999s ease-in-out 0s;
-}
-
-.cyber-input-box label {
-  position: absolute;
-  top: 56%;
-  left: 0;
-  transform: translateY(-50%);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: #94a3b8;
-  pointer-events: none;
-  transition: top 0.25s ease, font-size 0.25s ease, color 0.25s ease;
-}
-
-.cyber-input-box input:focus ~ label,
-.cyber-input-box input:not(:placeholder-shown) ~ label {
-  top: 4px;
-  font-size: 11px;
+.cs-nav-btn.active {
   color: #22d3ee;
 }
 
-.cyber-btn-submit {
-  width: 100%;
+.cs-nav-btn:not(.active):hover {
+  color: #a5f3fc;
+}
+
+.cs-card-hero {
+  position: relative;
+  margin: -26px 0;
+  flex: 0 0 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 32px rgba(139, 92, 246, 0.25);
+  background: #040814;
+}
+
+.cs-card-hero-bg {
+  position: absolute;
+  inset: -24px 0;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.3), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(139, 92, 246, 0.38), transparent 58%),
+    linear-gradient(145deg, #061226 0%, #0f172a 55%, #1e1b4b 100%);
+  transition: translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-login-card.is-signup .cs-card-hero-bg {
+  translate: 0 -24px;
+}
+
+.cs-card-hero-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-login-card.is-signup .cs-card-hero-inner {
+  top: -100%;
+}
+
+.cs-card-hero-content {
+  height: 522px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 26px;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.45s ease-in-out;
+}
+
+.cs-login-card:not(.is-signup) .cs-card-hero-content.signin,
+.cs-login-card.is-signup .cs-card-hero-content.signup {
+  opacity: 1;
+}
+
+.cs-card-form {
+  position: relative;
+  overflow: hidden;
+  padding: 0 24px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cs-card-forms {
+  position: absolute;
+  height: 200%;
+  left: 0;
+  right: 0;
+  top: 0;
+  transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-login-card.is-signup .cs-card-forms {
+  top: -100%;
+}
+
+.cs-card-form form {
+  height: 470px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0.35;
+  visibility: hidden;
+  transition: opacity 0.45s ease-in-out, visibility 0s 0.45s;
+}
+
+.cs-login-card:not(.is-signup) .cs-card-form form.signin,
+.cs-login-card.is-signup .cs-card-form form.signup {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cs-card-form input {
   height: 44px;
-  margin-top: 22px;
-  border: 1px solid rgba(34, 211, 238, 0.55);
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(8, 145, 178, 0.9), rgba(109, 40, 217, 0.85));
-  color: #ecfeff;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(2, 6, 23, 0.85);
+  font-size: 14px;
+  color: #f8fafc;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cs-card-form input:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+
+.cs-card-form input:-webkit-autofill,
+.cs-card-form input:-webkit-autofill:hover,
+.cs-card-form input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #040917 inset !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #22d3ee;
+}
+
+.cs-submit-btn {
+  margin-top: 6px;
+  height: 44px;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #06b6d4, #7c3aed);
+  color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cyber-btn-submit:hover:not(:disabled) {
+.cs-submit-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: #67e8f9;
-  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.4);
 }
 
-.cyber-btn-submit:disabled {
+.cs-submit-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.cyber-info-content {
-  width: 44%;
-  z-index: 4;
+/* Mobile Responsive Layout for css-login-20 */
+@media (max-width: 740px) {
+  .cs-login-card {
+    flex-direction: column;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .cs-card-nav {
+    flex-direction: row;
+    width: 100%;
+    height: 62px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(34, 211, 238, 0.16);
+  }
+
+  .cs-card-nav li:first-child {
+    flex: 0 0 64px;
+  }
+
+  .cs-card-nav .cs-active-bar {
+    top: auto;
+    bottom: 0;
+    left: 64px;
+    width: calc((100% - 64px) / 2);
+    height: 3px;
+    transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cs-login-card.is-signup .cs-card-nav .cs-active-bar {
+    top: auto;
+    left: calc(64px + (100% - 64px) / 2);
+  }
+
+  .cs-card-nav .cs-active-bar::after {
+    top: 0;
+    left: 15%;
+    translate: 0 0;
+    width: 70%;
+    height: 3px;
+    border-radius: 3px;
+  }
+
+  .cs-nav-btn {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .cs-card-hero {
+    margin: 0;
+    flex: none;
+    height: 150px;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+  }
+
+  .cs-card-hero-content {
+    height: 150px;
+    padding: 16px 20px;
+  }
+
+  .cs-card-form {
+    padding: 0;
+    height: 350px;
+  }
+
+  .cs-card-form form {
+    height: 350px;
+    padding: 20px 20px;
+  }
+}
+
+/* ============================================================================
+   1B. REACT BUBBLE ROUTE TRANSITIONS (Adapted from react-transitions.zip)
+   ============================================================================ */
+.cyber-bubbles {
+  --size: 240vmax;
+  --bubble-duration: 720ms;
   pointer-events: none;
 }
 
-.cyber-info-content.login {
-  right: 0;
-  text-align: right;
-  align-items: flex-end;
-  padding: 0 38px 70px 64px;
-  transition-delay: 0.35s;
+.cyber-bubbles__first,
+.cyber-bubbles__second {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 50%;
+  translate: -50% 100%;
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--size);
+  animation-duration: var(--bubble-duration);
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
 }
 
-.cyber-auth-card.active .cyber-info-content.login {
-  opacity: 0;
-  transform: translateX(32px);
-  transition-delay: 0s;
+.cyber-bubbles__first {
+  background: linear-gradient(135deg, #22d3ee, #7c3aed);
 }
 
-.cyber-info-content.register {
-  left: 0;
-  text-align: left;
-  align-items: flex-start;
-  padding: 0 64px 70px 38px;
-  opacity: 0;
-  transform: translateX(-32px);
+.cyber-bubbles__second {
+  background: #02050d;
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.45);
 }
 
-.cyber-auth-card.active .cyber-info-content.register {
-  opacity: 1;
-  transform: translateX(0);
-  transition-delay: 0.35s;
+.cyber-bubbles.covering .cyber-bubbles__first {
+  animation-name: cyber-bubble-move;
+  animation-fill-mode: forwards;
 }
 
-@media (max-width: 740px) {
-  .cyber-auth-card {
-    height: auto;
-    min-height: 460px;
+.cyber-bubbles.covering .cyber-bubbles__second {
+  animation-name: cyber-bubble-second-move;
+  animation-fill-mode: forwards;
+}
+
+.cyber-bubbles.holding .cyber-bubbles__second {
+  animation-name: cyber-bubble-hold;
+  animation-duration: 180ms;
+}
+
+@keyframes cyber-bubble-hold {
+  from,
+  to {
+    translate: -50% 0;
+    border-radius: 0;
+    opacity: 1;
   }
-  .cyber-curved-shape,
-  .cyber-curved-shape2,
-  .cyber-info-content {
-    display: none;
+  100% {
+    opacity: 0;
   }
-  .cyber-form-box {
-    width: 100%;
-    padding: 34px 24px 30px !important;
-    transition-delay: 0s !important;
+}
+
+@keyframes cyber-bubble-move {
+  20% {
+    border-radius: var(--size);
   }
-  .cyber-form-box.login {
-    position: relative;
-    height: auto;
+  50%,
+  100% {
+    translate: -50% 0;
+    border-radius: 0;
   }
-  .cyber-auth-card.active .cyber-form-box.login,
-  .cyber-form-box.register {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
+}
+
+@keyframes cyber-bubble-second-move {
+  28% {
+    translate: -50% 100%;
   }
-  .cyber-auth-card.active .cyber-form-box.register {
-    position: relative;
-    height: auto;
-    visibility: visible;
+  55% {
+    border-radius: var(--size);
+  }
+  100% {
+    translate: -50% 0;
+    border-radius: 0;
   }
 }
 

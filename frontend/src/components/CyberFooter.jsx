@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { Github, Globe, Lock, Shield, Terminal } from 'lucide-react';
+import { CyberLink } from './CyberTransition';
 
 export function CyberFooter() {
   return (
@@ -29,19 +29,19 @@ export function CyberFooter() {
 
         <ul className="cyber-footer-socials flex gap-3" aria-label="Security resources">
           <li>
-            <Link to="/scam-detector" data-tooltip="Scam Detector" aria-label="Scam Detector">
+            <CyberLink to="/scam-detector" data-tooltip="Scam Detector" aria-label="Scam Detector">
               <Terminal className="w-4 h-4" />
-            </Link>
+            </CyberLink>
           </li>
           <li>
-            <Link to="/url-scanner" data-tooltip="URL Scanner" aria-label="URL Scanner">
+            <CyberLink to="/url-scanner" data-tooltip="URL Scanner" aria-label="URL Scanner">
               <Globe className="w-4 h-4" />
-            </Link>
+            </CyberLink>
           </li>
           <li>
-            <Link to="/password-checker" data-tooltip="Password Lab" aria-label="Password Lab">
+            <CyberLink to="/password-checker" data-tooltip="Password Lab" aria-label="Password Lab">
               <Lock className="w-4 h-4" />
-            </Link>
+            </CyberLink>
           </li>
           <li>
             <a
@@ -57,13 +57,13 @@ export function CyberFooter() {
         </ul>
 
         <ul className="cyber-footer-links flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-300" aria-label="Footer navigation">
-          <li><Link to="/" className="hover:text-cyan-300 transition">Home</Link></li>
-          <li><Link to="/scam-detector" className="hover:text-cyan-300 transition">Scam AI</Link></li>
-          <li><Link to="/url-scanner" className="hover:text-cyan-300 transition">URL Scanner</Link></li>
-          <li><Link to="/phishing-detector" className="hover:text-cyan-300 transition">Phishing Guard</Link></li>
-          <li><Link to="/awareness" className="hover:text-cyan-300 transition">Awareness</Link></li>
-          <li><Link to="/quiz" className="hover:text-cyan-300 transition">Quiz</Link></li>
-          <li><Link to="/assistant" className="hover:text-cyan-300 transition">AI Assistant</Link></li>
+          <li><CyberLink to="/" className="hover:text-cyan-300 transition">Home</CyberLink></li>
+          <li><CyberLink to="/scam-detector" className="hover:text-cyan-300 transition">Scam AI</CyberLink></li>
+          <li><CyberLink to="/url-scanner" className="hover:text-cyan-300 transition">URL Scanner</CyberLink></li>
+          <li><CyberLink to="/phishing-detector" className="hover:text-cyan-300 transition">Phishing Guard</CyberLink></li>
+          <li><CyberLink to="/awareness" className="hover:text-cyan-300 transition">Awareness</CyberLink></li>
+          <li><CyberLink to="/quiz" className="hover:text-cyan-300 transition">Quiz</CyberLink></li>
+          <li><CyberLink to="/assistant" className="hover:text-cyan-300 transition">AI Assistant</CyberLink></li>
         </ul>
 
         <p className="text-xs font-mono-cyber text-cyan-300/70 text-center">

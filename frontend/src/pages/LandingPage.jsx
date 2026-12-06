@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { CyberLink } from '../components/CyberTransition';
 import {
   Activity,
   ArrowRight,
@@ -150,20 +150,20 @@ export function LandingPage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
+              <CyberLink
                 to="/scam-detector"
                 className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 text-slate-950 font-bold text-sm hover:shadow-[0_0_34px_rgba(34,211,238,0.55)] transition transform hover:-translate-y-0.5"
               >
                 <Sparkles className="w-4 h-4" />
                 Start Scanning
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
+              </CyberLink>
+              <CyberLink
                 to="/dashboard"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-cyan-500/40 bg-slate-900/75 text-cyan-200 font-semibold text-sm hover:border-cyan-300 hover:shadow-[0_0_24px_rgba(34,211,238,0.25)] transition"
               >
                 Open Security Hub
-              </Link>
+              </CyberLink>
             </div>
 
             <div className="flex flex-wrap gap-5 pt-3 text-xs font-mono-cyber text-slate-400">
@@ -417,7 +417,7 @@ export function LandingPage() {
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
                 >
                   <TiltCard3D className="glass-panel rounded-2xl p-6 h-full border border-cyan-500/20 hover:border-cyan-400/50 transition-colors">
-                    <Link to={f.to} className="flex flex-col justify-between gap-4 h-full">
+                    <CyberLink to={f.to} className="flex flex-col justify-between gap-4 h-full">
                       <div>
                         <span className={`w-11 h-11 rounded-xl border grid place-items-center mb-4 ${f.accent}`}>
                           <Icon className="w-5 h-5" />
@@ -428,7 +428,7 @@ export function LandingPage() {
                       <span className="inline-flex items-center gap-1.5 text-xs font-mono-cyber text-cyan-300">
                         Launch Module <ArrowRight className="w-3.5 h-3.5" />
                       </span>
-                    </Link>
+                    </CyberLink>
                   </TiltCard3D>
                 </motion.div>
               );
@@ -525,18 +525,18 @@ export function LandingPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                <Link
+                <CyberLink
                   to="/awareness"
                   className="px-5 py-3 rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 text-sm font-semibold hover:bg-emerald-500/25 transition"
                 >
                   Read Guides
-                </Link>
-                <Link
+                </CyberLink>
+                <CyberLink
                   to="/quiz"
                   className="px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 text-sm font-bold hover:bg-cyan-300 transition"
                 >
                   Take Cyber Quiz
-                </Link>
+                </CyberLink>
               </div>
             </div>
           </TiltCard3D>

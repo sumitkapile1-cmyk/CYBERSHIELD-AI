@@ -1,25 +1,26 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { AlertCircle, ShieldCheck } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { AlertCircle, ShieldCheck, UserCheck, UserPlus } from 'lucide-react';
 import { CyberNavbar } from '../components/CyberNavbar';
 import { CyberFooter } from '../components/CyberFooter';
 import { MatrixRainBg } from '../components/MatrixRainBg';
+import { CyberLink, useCyberNavigate } from '../components/CyberTransition';
 import { useAuth } from '../hooks/useAuth';
 
 export function AuthPage({ initialMode = 'login' }) {
   const location = useLocation();
-  const navigate = useNavigate();
+  const cyberNavigate = useCyberNavigate();
   const { login, register, user } = useAuth();
 
-  const [isRegister, setIsRegister] = useState(
+  const [isSignup, setIsSignup] = useState(
     initialMode === 'register' || location.pathname === '/register'
   );
 
-  // Login form state
+  // Sign In state
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
 
-  // Register form state
+  // Sign Up state
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
@@ -28,21 +29,20 @@ export function AuthPage({ initialMode = 'login' }) {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    setIsRegister(location.pathname === '/register');
+    setIsSignup(location.pathname === '/register');
     setError('');
   }, [location.pathname]);
 
   useEffect(() => {
     if (user) {
       const target = location.state?.from?.pathname || (user.role === 'admin' ? '/admin' : '/dashboard');
-      navigate(target, { replace: true });
+      cyberNavigate(target);
     }
-  }, [user, navigate, location.state]);
+  }, [user, cyberNavigate, location.state]);
 
-  const switchMode = (toRegister) => {
+  const switchView = (toSignup) => {
     setError('');
-    setIsRegister(toRegister);
-    navigate(toRegister ? '/register' : '/login', { replace: true });
+    setIsSignup(toSignup);
   };
 
   const handleLogin = async (e) => {
@@ -52,7 +52,7 @@ export function AuthPage({ initialMode = 'login' }) {
     try {
       const loggedUser = await login(loginEmail.trim(), loginPassword);
       const target = location.state?.from?.pathname || (loggedUser.role === 'admin' ? '/admin' : '/dashboard');
-      navigate(target, { replace: true });
+      cyberNavigate(target);
     } catch (err) {
       setError(err.message || 'Authentication failed.');
     } finally {
@@ -70,7 +70,7 @@ export function AuthPage({ initialMode = 'login' }) {
     setSubmitting(true);
     try {
       await register(regName.trim(), regEmail.trim(), regPassword);
-      navigate('/dashboard', { replace: true });
+      cyberNavigate('/dashboard');
     } catch (err) {
       setError(err.message || 'Registration failed.');
     } finally {
@@ -83,156 +83,159 @@ export function AuthPage({ initialMode = 'login' }) {
       <MatrixRainBg opacity={0.14} />
       <CyberNavbar />
 
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 relative z-10">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-10 sm:py-14 relative z-10">
         {error && (
-          <div className="w-full max-w-[820px] mb-4 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm flex items-center gap-2.5">
+          <div className="w-full max-w-[740px] mb-5 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
             <span>{error}</span>
           </div>
         )}
 
-        {/* Diagonal Curtain Sliding Auth Card (Adapted to Hacker Theme) */}
-        <div className="cyber-border-shell holo-pulse">
-          <div className={`cyber-auth-card ${isRegister ? 'active' : ''}`} id="authCard">
-            <div className="cyber-curved-shape" aria-hidden="true" />
-            <div className="cyber-curved-shape2" aria-hidden="true" />
+        {/* CSS-LOGIN-20 3-Panel Vertical Sliding Card (Hacker Cyber Edition) */}
+        <div className="cs-login-shell holo-pulse">
+          <div className={`cs-login-card ${isSignup ? 'is-signup' : ''}`}>
+            {/* Left / Top Navigation Rail */}
+            <ul className="cs-card-nav">
+              <li>
+                <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 grid place-items-center text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.25)]">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <span className="cs-active-bar" aria-hidden="true" />
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => switchView(false)}
+                  className={`cs-nav-btn ${!isSignup ? 'active' : ''}`}
+                >
+                  <UserCheck className="w-5 h-5" />
+                  <span>Sign In</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => switchView(true)}
+                  className={`cs-nav-btn ${isSignup ? 'active' : ''}`}
+                >
+                  <UserPlus className="w-5 h-5" />
+                  <span>Sign Up</span>
+                </button>
+              </li>
+            </ul>
 
-            {/* LOGIN FORM */}
-            <section className="cyber-form-box login" aria-label="Sign in">
-              <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono-cyber mb-1">
-                <ShieldCheck className="w-4 h-4" />
-                <span>SECURE AUTH // LOGIN</span>
+            {/* Center Protruding Hero Panel */}
+            <div className="cs-card-hero">
+              <div className="cs-card-hero-bg" />
+              <div className="cs-card-hero-inner">
+                <div className="cs-card-hero-content signin">
+                  <span className="text-[10px] font-mono-cyber tracking-[0.2em] uppercase text-cyan-300/90 mb-2">
+                    CYBERSHIELD // NODE
+                  </span>
+                  <h2 className="font-display text-2xl font-bold mb-2 neon-text-gradient">
+                    Welcome back
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300/90 mb-4 sm:mb-6 leading-relaxed">
+                    Please enter your details to access your threat analytics &amp; history.
+                  </p>
+                  <CyberLink
+                    to="/awareness"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-cyan-400/30 text-xs text-cyan-100 hover:bg-white/15 transition"
+                  >
+                    Security Policy &amp; Guides
+                  </CyberLink>
+                </div>
+
+                <div className="cs-card-hero-content signup">
+                  <span className="text-[10px] font-mono-cyber tracking-[0.2em] uppercase text-emerald-300/90 mb-2">
+                    INITIALIZE // SHIELD
+                  </span>
+                  <h2 className="font-display text-2xl font-bold mb-2 neon-text-gradient">
+                    Join us today
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300/90 mb-4 sm:mb-6 leading-relaxed">
+                    Creating a CYBERSHIELD AI account is quick, encrypted, and free.
+                  </p>
+                  <CyberLink
+                    to="/awareness"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-emerald-400/30 text-xs text-emerald-100 hover:bg-white/15 transition"
+                  >
+                    Security Policy &amp; Guides
+                  </CyberLink>
+                </div>
               </div>
-              <h1 className="font-display text-3xl font-bold text-white mb-3">Sign In</h1>
-              <form onSubmit={handleLogin}>
-                <div className="cyber-input-box">
+            </div>
+
+            {/* Right Vertical-Sliding Forms Container */}
+            <div className="cs-card-form">
+              <div className="cs-card-forms">
+                <form className="signin" onSubmit={handleLogin}>
+                  <div>
+                    <p className="text-[10px] font-mono-cyber tracking-widest uppercase text-cyan-400">
+                      AUTH // LOGIN
+                    </p>
+                    <h2 className="font-display text-2xl font-bold text-white mt-0.5">Sign In</h2>
+                  </div>
                   <input
                     type="email"
-                    id="loginEmail"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder=" "
+                    placeholder="Email Address"
                     required
                     autoComplete="email"
                   />
-                  <label htmlFor="loginEmail">Email Address</label>
-                </div>
-                <div className="cyber-input-box">
                   <input
                     type="password"
-                    id="loginPassword"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder=" "
+                    placeholder="Password"
                     required
                     autoComplete="current-password"
                   />
-                  <label htmlFor="loginPassword">Password</label>
-                </div>
-                <button type="submit" className="cyber-btn-submit" disabled={submitting}>
-                  {submitting ? 'VERIFYING...' : 'SIGN IN'}
-                </button>
-                <p className="mt-4 text-center text-xs text-slate-400">
-                  Don&apos;t have an account?
-                  <button
-                    type="button"
-                    onClick={() => switchMode(true)}
-                    className="ml-1.5 font-bold text-cyan-400 hover:text-cyan-300 cursor-pointer"
-                  >
-                    Sign Up
+                  <button type="submit" className="cs-submit-btn" disabled={submitting}>
+                    {submitting ? 'VERIFYING...' : 'Sign In'}
                   </button>
-                </p>
-              </form>
-            </section>
+                </form>
 
-            {/* LOGIN SIDE PANEL */}
-            <aside className="cyber-info-content login" aria-hidden={isRegister}>
-              <span className="text-[11px] font-mono-cyber tracking-widest text-cyan-400/80 mb-2">
-                NODE // ACCESS
-              </span>
-              <h2 className="font-display text-4xl font-bold leading-tight neon-text-gradient mb-3">
-                Welcome<br />
-                <em className="italic font-semibold">Back!</em>
-              </h2>
-              <p className="text-xs leading-relaxed text-slate-300 max-w-[220px]">
-                Sign in to access your threat analytics, scan history, and AI cybersecurity advisor.
-              </p>
-            </aside>
-
-            {/* REGISTER FORM */}
-            <section className="cyber-form-box register" aria-label="Create account">
-              <div className="flex items-center gap-2 text-emerald-400 text-xs font-mono-cyber mb-1">
-                <ShieldCheck className="w-4 h-4" />
-                <span>CREATE NODE // REGISTER</span>
-              </div>
-              <h1 className="font-display text-3xl font-bold text-white mb-2">Register</h1>
-              <form onSubmit={handleRegister}>
-                <div className="cyber-input-box">
+                <form className="signup" onSubmit={handleRegister}>
+                  <div>
+                    <p className="text-[10px] font-mono-cyber tracking-widest uppercase text-emerald-400">
+                      AUTH // REGISTER
+                    </p>
+                    <h2 className="font-display text-2xl font-bold text-white mt-0.5">Sign Up</h2>
+                  </div>
                   <input
                     type="text"
-                    id="regName"
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
-                    placeholder=" "
+                    placeholder="Full Name"
                     required
                     minLength={2}
                     autoComplete="name"
                   />
-                  <label htmlFor="regName">Full Name</label>
-                </div>
-                <div className="cyber-input-box">
                   <input
                     type="email"
-                    id="regEmail"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    placeholder=" "
+                    placeholder="Email Address"
                     required
                     autoComplete="email"
                   />
-                  <label htmlFor="regEmail">Email Address</label>
-                </div>
-                <div className="cyber-input-box">
                   <input
                     type="password"
-                    id="regPassword"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
-                    placeholder=" "
+                    placeholder="Password (min 8 chars)"
                     required
                     minLength={8}
                     autoComplete="new-password"
                   />
-                  <label htmlFor="regPassword">Password (min 8 chars)</label>
-                </div>
-                <button type="submit" className="cyber-btn-submit" disabled={submitting}>
-                  {submitting ? 'PROVISIONING...' : 'CREATE ACCOUNT'}
-                </button>
-                <p className="mt-4 text-center text-xs text-slate-400">
-                  Already have an account?
-                  <button
-                    type="button"
-                    onClick={() => switchMode(false)}
-                    className="ml-1.5 font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer"
-                  >
-                    Sign In
+                  <button type="submit" className="cs-submit-btn" disabled={submitting}>
+                    {submitting ? 'CREATING...' : 'Sign Up'}
                   </button>
-                </p>
-              </form>
-            </section>
-
-            {/* REGISTER SIDE PANEL */}
-            <aside className="cyber-info-content register" aria-hidden={!isRegister}>
-              <span className="text-[11px] font-mono-cyber tracking-widest text-emerald-400/80 mb-2">
-                INIT // SHIELD
-              </span>
-              <h2 className="font-display text-4xl font-bold leading-tight neon-text-gradient mb-3">
-                <em className="italic font-semibold">Welcome!</em>
-              </h2>
-              <p className="text-xs leading-relaxed text-slate-300 max-w-[220px]">
-                Initialize your CYBERSHIELD AI account in seconds. Passwords are encrypted with bcrypt.
-              </p>
-            </aside>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </main>

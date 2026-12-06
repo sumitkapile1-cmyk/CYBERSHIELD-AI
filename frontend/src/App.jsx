@@ -1,9 +1,9 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Shield } from 'lucide-react';
 import { AuthProvider } from './hooks/useAuth';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { CyberTransitionProvider } from './components/CyberTransition';
 import { LandingPage } from './pages/LandingPage';
 
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })));
@@ -33,67 +33,57 @@ function RouteFallback() {
   );
 }
 
-function AnimatedRoutes() {
+function AppRoutes() {
   const location = useLocation();
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Suspense fallback={<RouteFallback />}>
-          <Routes location={location}>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/login" element={<AuthPage initialMode="login" />} />
-            <Route path="/register" element={<AuthPage initialMode="register" />} />
+    <Suspense fallback={<RouteFallback />}>
+      <Routes location={location}>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<AuthPage initialMode="login" />} />
+        <Route path="/register" element={<AuthPage initialMode="register" />} />
 
-            <Route
-              path="/dashboard"
-              element={
-                <ProtectedRoute>
-                  <DashboardPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="/scam-detector" element={<ScamDetectorPage />} />
-            <Route path="/url-scanner" element={<UrlScannerPage />} />
-            <Route path="/phishing-detector" element={<PhishingDetectorPage />} />
-            <Route path="/password-checker" element={<PasswordCheckerPage />} />
-            <Route path="/assistant" element={<AssistantPage />} />
-            <Route
-              path="/history"
-              element={
-                <ProtectedRoute>
-                  <ScanHistoryPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="/awareness" element={<AwarenessPage />} />
-            <Route path="/quiz" element={<QuizPage />} />
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute>
-                  <ProfilePage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin"
-              element={
-                <ProtectedRoute requireAdmin>
-                  <AdminDashboardPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/scam-detector" element={<ScamDetectorPage />} />
+        <Route path="/url-scanner" element={<UrlScannerPage />} />
+        <Route path="/phishing-detector" element={<PhishingDetectorPage />} />
+        <Route path="/password-checker" element={<PasswordCheckerPage />} />
+        <Route path="/assistant" element={<AssistantPage />} />
+        <Route
+          path="/history"
+          element={
+            <ProtectedRoute>
+              <ScanHistoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/awareness" element={<AwarenessPage />} />
+        <Route path="/quiz" element={<QuizPage />} />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute requireAdmin>
+              <AdminDashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 
@@ -101,7 +91,9 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <AnimatedRoutes />
+        <CyberTransitionProvider>
+          <AppRoutes />
+        </CyberTransitionProvider>
       </BrowserRouter>
     </AuthProvider>
   );
