@@ -22,6 +22,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { api } from '../utils/api';
 
 const PIE_COLORS = ['#10b981', '#f59e0b', '#f97316', '#f43f5e'];
@@ -53,16 +54,16 @@ export function DashboardPage() {
         <div className="space-y-6">
           {/* KPI Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-panel rounded-2xl p-5 border border-cyan-500/20">
+            <TiltCard3D className="glass-panel rounded-2xl p-5 border border-cyan-500/25">
               <div className="flex items-center justify-between text-cyan-400">
                 <span className="text-xs font-mono-cyber">TOTAL SCANS</span>
                 <Activity className="w-4 h-4" />
               </div>
               <p className="text-3xl font-display font-bold text-white mt-2">{stats.total_scans}</p>
               <p className="text-[11px] text-slate-400 mt-1">Persisted in your history</p>
-            </div>
+            </TiltCard3D>
 
-            <div className="glass-panel rounded-2xl p-5 border border-amber-500/20">
+            <TiltCard3D className="glass-panel rounded-2xl p-5 border border-amber-500/25">
               <div className="flex items-center justify-between text-amber-400">
                 <span className="text-xs font-mono-cyber">SUSPICIOUS MSGS</span>
                 <MessageSquareWarning className="w-4 h-4" />
@@ -71,9 +72,9 @@ export function DashboardPage() {
                 {stats.suspicious_messages}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">Flagged SMS / emails</p>
-            </div>
+            </TiltCard3D>
 
-            <div className="glass-panel rounded-2xl p-5 border border-violet-500/20">
+            <TiltCard3D className="glass-panel rounded-2xl p-5 border border-violet-500/25">
               <div className="flex items-center justify-between text-violet-400">
                 <span className="text-xs font-mono-cyber">SUSPICIOUS URLS</span>
                 <Link2 className="w-4 h-4" />
@@ -82,9 +83,9 @@ export function DashboardPage() {
                 {stats.suspicious_urls}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">Flagged links & domains</p>
-            </div>
+            </TiltCard3D>
 
-            <div className="glass-panel rounded-2xl p-5 border border-rose-500/25">
+            <TiltCard3D className="glass-panel rounded-2xl p-5 border border-rose-500/30">
               <div className="flex items-center justify-between text-rose-400">
                 <span className="text-xs font-mono-cyber">HIGH-RISK THREATS</span>
                 <ShieldAlert className="w-4 h-4" />
@@ -93,7 +94,7 @@ export function DashboardPage() {
                 {stats.high_risk_threats}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">High or Critical severity</p>
-            </div>
+            </TiltCard3D>
           </div>
 
           {/* Charts Row */}

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ShieldCheck } from 'lucide-react';
 import { CyberNavbar } from '../components/CyberNavbar';
 import { CyberFooter } from '../components/CyberFooter';
+import { MatrixRainBg } from '../components/MatrixRainBg';
 import { useAuth } from '../hooks/useAuth';
 
 export function AuthPage({ initialMode = 'login' }) {
@@ -78,10 +79,11 @@ export function AuthPage({ initialMode = 'login' }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] cyber-grid-bg text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#02050d] cyber-grid-bg text-slate-100 flex flex-col relative">
+      <MatrixRainBg opacity={0.14} />
       <CyberNavbar />
 
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 relative z-10">
         {error && (
           <div className="w-full max-w-[820px] mb-4 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
@@ -90,7 +92,7 @@ export function AuthPage({ initialMode = 'login' }) {
         )}
 
         {/* Diagonal Curtain Sliding Auth Card (Adapted to Hacker Theme) */}
-        <div className="cyber-border-shell">
+        <div className="cyber-border-shell holo-pulse">
           <div className={`cyber-auth-card ${isRegister ? 'active' : ''}`} id="authCard">
             <div className="cyber-curved-shape" aria-hidden="true" />
             <div className="cyber-curved-shape2" aria-hidden="true" />

@@ -21,6 +21,7 @@ import { useAuth } from '../hooks/useAuth';
 import { CyberSidebar } from './CyberSidebar';
 import { CyberNotchDock } from './CyberNotchDock';
 import { CyberFooter } from './CyberFooter';
+import { MatrixRainBg } from './MatrixRainBg';
 
 export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -44,7 +45,8 @@ export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', childre
   ];
 
   return (
-    <div className="min-h-screen bg-[#030712] cyber-grid-bg text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#02050d] cyber-grid-bg text-slate-100 flex flex-col relative">
+      <MatrixRainBg opacity={0.09} />
       <CyberSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
       {/* Mobile Top Header */}
