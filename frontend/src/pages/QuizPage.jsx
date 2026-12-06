@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Award, CheckCircle2, GraduationCap, RotateCcw, XCircle } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { useAuth } from '../hooks/useAuth';
 import { api } from '../utils/api';
 
@@ -62,25 +64,40 @@ export function QuizPage() {
           </div>
         ) : !result ? (
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="glass-panel rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono-cyber">
-                  <GraduationCap className="w-4 h-4" />
-                  <span>INTERACTIVE CHALLENGE</span>
+            <TiltCard3D maxTilt={2.5} className="glass-panel cyber-hud-corners rounded-2xl p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono-cyber">
+                    <GraduationCap className="w-4 h-4" />
+                    <span>INTERACTIVE CHALLENGE</span>
+                  </div>
+                  <h2 className="text-xl font-display font-bold text-white mt-1">{quiz.title}</h2>
+                  <p className="text-sm text-slate-300 mt-1">{quiz.description}</p>
                 </div>
-                <h2 className="text-xl font-display font-bold text-white mt-1">{quiz.title}</h2>
-                <p className="text-sm text-slate-300 mt-1">{quiz.description}</p>
+                <div className="text-right shrink-0">
+                  <p className="text-xs font-mono-cyber text-slate-400">PROGRESS</p>
+                  <p className="text-2xl font-display font-bold text-cyan-300">
+                    {answeredCount}/{totalCount}
+                  </p>
+                </div>
               </div>
-              <div className="text-right shrink-0">
-                <p className="text-xs font-mono-cyber text-slate-400">PROGRESS</p>
-                <p className="text-2xl font-display font-bold text-cyan-300">
-                  {answeredCount}/{totalCount}
-                </p>
+              <div className="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
+                <motion.div
+                  animate={{ width: `${totalCount ? (answeredCount / totalCount) * 100 : 0}%` }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400"
+                />
               </div>
-            </div>
+            </TiltCard3D>
 
             {quiz.questions.map((q, idx) => (
-              <div key={q.id} className="glass-panel rounded-2xl p-6 space-y-3">
+              <motion.div
+                key={q.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, delay: idx * 0.04 }}
+                className="glass-panel rounded-2xl p-6 space-y-3"
+              >
                 <p className="text-xs font-mono-cyber text-cyan-400">QUESTION {idx + 1}</p>
                 <h3 className="text-base font-semibold text-white">{q.prompt}</h3>
                 <div className="space-y-2 pt-1">
@@ -107,7 +124,7 @@ export function QuizPage() {
                     );
                   })}
                 </div>
-              </div>
+              </motion.div>
             ))}
 
             <button

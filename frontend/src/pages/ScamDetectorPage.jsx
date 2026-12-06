@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MessageSquareWarning, Send, Sparkles } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
 import { ScanReportView } from '../components/ScanReportView';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { api } from '../utils/api';
 
 const SAMPLES = [
@@ -57,7 +58,7 @@ export function ScamDetectorPage() {
   return (
     <WorkspaceLayout title="AI Scam Message Detector" eyebrow="NLP + RULE ENGINE // MODULE A">
       <div className="space-y-6">
-        <div className="glass-panel rounded-2xl p-6 space-y-5">
+        <TiltCard3D maxTilt={2.5} className="glass-panel cyber-hud-corners rounded-2xl p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-cyan-300">
               <MessageSquareWarning className="w-5 h-5" />
@@ -143,7 +144,7 @@ export function ScamDetectorPage() {
               {loading ? 'Analyzing Patterns...' : 'Analyze Message'}
             </button>
           </form>
-        </div>
+        </TiltCard3D>
 
         <ScanReportView report={report} />
       </div>

@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { useAuth } from '../hooks/useAuth';
 import { api } from '../utils/api';
 
@@ -119,23 +120,23 @@ export function AdminDashboardPage() {
           {/* Aggregate Stats */}
           {overview && (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="glass-panel rounded-2xl p-5">
+              <TiltCard3D className="glass-panel rounded-2xl p-5 border border-cyan-500/25">
                 <div className="flex justify-between text-cyan-400 text-xs font-mono-cyber">
                   <span>REGISTERED USERS</span>
                   <Users className="w-4 h-4" />
                 </div>
                 <p className="text-3xl font-display font-bold text-white mt-2">{overview.total_users}</p>
                 <p className="text-[11px] text-slate-400 mt-1">{overview.active_users} active</p>
-              </div>
-              <div className="glass-panel rounded-2xl p-5">
+              </TiltCard3D>
+              <TiltCard3D className="glass-panel rounded-2xl p-5 border border-violet-500/25">
                 <div className="flex justify-between text-violet-400 text-xs font-mono-cyber">
                   <span>PLATFORM SCANS</span>
                   <Activity className="w-4 h-4" />
                 </div>
                 <p className="text-3xl font-display font-bold text-white mt-2">{overview.total_scans}</p>
                 <p className="text-[11px] text-slate-400 mt-1">{overview.suspicious_scans} suspicious</p>
-              </div>
-              <div className="glass-panel rounded-2xl p-5">
+              </TiltCard3D>
+              <TiltCard3D className="glass-panel rounded-2xl p-5 border border-rose-500/30">
                 <div className="flex justify-between text-rose-400 text-xs font-mono-cyber">
                   <span>HIGH/CRITICAL</span>
                   <ShieldAlert className="w-4 h-4" />
@@ -144,8 +145,8 @@ export function AdminDashboardPage() {
                   {overview.high_critical_threats}
                 </p>
                 <p className="text-[11px] text-slate-400 mt-1">Severe threats flagged</p>
-              </div>
-              <div className="glass-panel rounded-2xl p-5">
+              </TiltCard3D>
+              <TiltCard3D className="glass-panel rounded-2xl p-5 border border-emerald-500/25">
                 <div className="flex justify-between text-emerald-400 text-xs font-mono-cyber">
                   <span>AWARENESS ARTICLES</span>
                   <BookOpen className="w-4 h-4" />
@@ -154,7 +155,7 @@ export function AdminDashboardPage() {
                   {articles.length}
                 </p>
                 <p className="text-[11px] text-slate-400 mt-1">{overview.total_quiz_attempts} quiz attempts</p>
-              </div>
+              </TiltCard3D>
             </div>
           )}
 

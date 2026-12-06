@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, KeyRound, ShieldCheck, UserRound } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { useAuth } from '../hooks/useAuth';
 import { api } from '../utils/api';
 
@@ -44,7 +45,7 @@ export function ProfilePage() {
   return (
     <WorkspaceLayout title="User Profile" eyebrow="ACCOUNT IDENTITY // SECURITY">
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="glass-panel rounded-2xl p-6 space-y-5">
+        <TiltCard3D maxTilt={3} className="glass-panel cyber-hud-corners rounded-2xl p-6 space-y-5">
           <div className="flex items-center gap-3">
             <span className="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 grid place-items-center text-cyan-300 font-display font-bold text-lg">
               {user?.full_name?.charAt(0).toUpperCase()}
@@ -89,9 +90,9 @@ export function ProfilePage() {
               Save Profile
             </button>
           </form>
-        </div>
+        </TiltCard3D>
 
-        <div className="glass-panel rounded-2xl p-6 space-y-4">
+        <TiltCard3D maxTilt={3} className="glass-panel cyber-hud-corners rounded-2xl p-6 space-y-4">
           <div className="flex items-center gap-2 text-violet-300">
             <KeyRound className="w-5 h-5" />
             <h2 className="font-display font-bold text-lg text-white">Change Password</h2>
@@ -138,7 +139,7 @@ export function ProfilePage() {
               Update Password
             </button>
           </form>
-        </div>
+        </TiltCard3D>
       </div>
     </WorkspaceLayout>
   );

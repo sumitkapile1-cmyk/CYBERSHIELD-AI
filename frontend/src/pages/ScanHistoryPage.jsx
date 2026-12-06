@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Eye, History, Trash2, X } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
 import { ScanReportView } from '../components/ScanReportView';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { api } from '../utils/api';
 
 export function ScanHistoryPage() {
@@ -45,7 +46,7 @@ export function ScanHistoryPage() {
   return (
     <WorkspaceLayout title="Scan History" eyebrow="ENCRYPTED ARCHIVE // MODULE H">
       <div className="space-y-6">
-        <div className="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <TiltCard3D maxTilt={2} className="glass-panel cyber-hud-corners rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm text-slate-300">
             <History className="w-4 h-4 text-cyan-400" />
             <span>Showing {items.length} saved scan report(s). Passwords are never stored here.</span>
@@ -73,7 +74,7 @@ export function ScanHistoryPage() {
               <option value="Low">Low</option>
             </select>
           </div>
-        </div>
+        </TiltCard3D>
 
         {error && <p className="text-xs font-mono-cyber text-rose-400">{error}</p>}
 

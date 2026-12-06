@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { Bot, Cpu, Send, Sparkles, UserRound } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { useAuth } from '../hooks/useAuth';
 import { api } from '../utils/api';
 
@@ -137,12 +139,18 @@ export function AssistantPage() {
         </div>
 
         {/* Chat Container */}
-        <div className="glass-panel rounded-2xl p-4 sm:p-6 flex flex-col h-[500px]">
+        <TiltCard3D maxTilt={1.5} className="glass-panel cyber-hud-corners rounded-2xl p-4 sm:p-6 flex flex-col h-[500px]">
           <div className="flex-1 overflow-y-auto space-y-4 pr-1">
             {messages.map((m, idx) => {
               const isUser = m.role === 'user';
               return (
-                <div key={idx} className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}>
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
+                >
                   {!isUser && (
                     <span className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/35 grid place-items-center text-cyan-300 shrink-0 mt-0.5">
                       <Bot className="w-4 h-4" />
@@ -167,7 +175,7 @@ export function AssistantPage() {
                       <UserRound className="w-4 h-4" />
                     </span>
                   )}
-                </div>
+                </motion.div>
               );
             })}
             {sending && (
@@ -200,7 +208,7 @@ export function AssistantPage() {
               Send
             </button>
           </form>
-        </div>
+        </TiltCard3D>
       </div>
     </WorkspaceLayout>
   );

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { BookOpen, CheckCircle2, Clock, GraduationCap, Search } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { api } from '../utils/api';
 
 const CATEGORIES = [
@@ -88,26 +90,34 @@ export function AwarenessPage() {
                 No articles match your filter.
               </div>
             ) : (
-              articles.map((art) => {
+              articles.map((art, idx) => {
                 const selected = activeArticle?.slug === art.slug;
                 return (
-                  <button
+                  <motion.div
                     key={art.id}
-                    type="button"
-                    onClick={() => setActiveArticle(art)}
-                    className={`w-full text-left glass-panel rounded-2xl p-4 transition cursor-pointer ${
-                      selected ? 'border-cyan-400/60 bg-cyan-500/10' : 'hover:border-cyan-500/30'
-                    }`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.25, delay: idx * 0.04 }}
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono-cyber text-cyan-400 mb-1">
-                      <span>{art.category.replace('_', ' ').toUpperCase()}</span>
-                      <span className="flex items-center gap-1 text-slate-400">
-                        <Clock className="w-3 h-3" /> {art.read_time_minutes} min
-                      </span>
-                    </div>
-                    <h3 className="font-display font-bold text-base text-white">{art.title}</h3>
-                    <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">{art.summary}</p>
-                  </button>
+                    <TiltCard3D maxTilt={3.5}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveArticle(art)}
+                        className={`w-full text-left glass-panel rounded-2xl p-4 transition cursor-pointer ${
+                          selected ? 'border-cyan-400/60 bg-cyan-500/10' : 'hover:border-cyan-500/30'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-[11px] font-mono-cyber text-cyan-400 mb-1">
+                          <span>{art.category.replace('_', ' ').toUpperCase()}</span>
+                          <span className="flex items-center gap-1 text-slate-400">
+                            <Clock className="w-3 h-3" /> {art.read_time_minutes} min
+                          </span>
+                        </div>
+                        <h3 className="font-display font-bold text-base text-white">{art.title}</h3>
+                        <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">{art.summary}</p>
+                      </button>
+                    </TiltCard3D>
+                  </motion.div>
                 );
               })
             )}
@@ -115,7 +125,13 @@ export function AwarenessPage() {
 
           <div className="lg:col-span-7">
             {activeArticle ? (
-              <article className="glass-panel rounded-2xl p-6 sm:p-8 space-y-5 border border-cyan-500/25">
+              <motion.article
+                key={activeArticle.slug}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="glass-panel cyber-hud-corners rounded-2xl p-6 sm:p-8 space-y-5 border border-cyan-500/25"
+              >
                 <div className="flex items-center gap-2 text-xs font-mono-cyber text-cyan-400">
                   <BookOpen className="w-4 h-4" />
                   <span>{activeArticle.category.replace('_', ' ').toUpperCase()}</span>
@@ -144,7 +160,7 @@ export function AwarenessPage() {
                     </ul>
                   </div>
                 )}
-              </article>
+              </motion.article>
             ) : (
               <div className="glass-panel rounded-2xl p-8 text-center text-sm text-slate-400">
                 Select an article to read.

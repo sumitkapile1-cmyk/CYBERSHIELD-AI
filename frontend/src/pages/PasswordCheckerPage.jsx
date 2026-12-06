@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { CheckCircle2, Eye, EyeOff, KeyRound, Lock, ShieldCheck, XCircle } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
+import { TiltCard3D } from '../components/TiltCard3D';
 import { api } from '../utils/api';
 
 const STRENGTH_COLORS = {
@@ -33,7 +35,7 @@ export function PasswordCheckerPage() {
   return (
     <WorkspaceLayout title="Password Security Checker" eyebrow="ZERO-STORAGE ENTROPY LAB // MODULE D">
       <div className="space-y-6">
-        <div className="glass-panel rounded-2xl p-6 space-y-5">
+        <TiltCard3D maxTilt={2.5} className="glass-panel cyber-hud-corners rounded-2xl p-6 space-y-5">
           <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-start gap-3">
             <Lock className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm text-emerald-100">
@@ -78,10 +80,15 @@ export function PasswordCheckerPage() {
               </div>
             </div>
           </form>
-        </div>
+        </TiltCard3D>
 
         {result && (
-          <div className="glass-panel rounded-2xl p-6 space-y-6 border border-cyan-500/25">
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <TiltCard3D maxTilt={2.5} className="glass-panel rounded-2xl p-6 space-y-6 border border-cyan-500/25">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
               <div>
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-cyber font-bold border ${badgeClass}`}>
@@ -99,9 +106,11 @@ export function PasswordCheckerPage() {
             </div>
 
             <div className="w-full h-3 rounded-full bg-slate-900 overflow-hidden">
-              <div
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${Math.max(5, result.score)}%` }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className={`h-full rounded-full bg-gradient-to-r ${badgeClass}`}
-                style={{ width: `${Math.max(5, result.score)}%` }}
               />
             </div>
 
@@ -138,7 +147,8 @@ export function PasswordCheckerPage() {
             </div>
 
             <p className="text-[11px] font-mono-cyber text-slate-400">{result.privacy_notice}</p>
-          </div>
+            </TiltCard3D>
+          </motion.div>
         )}
       </div>
     </WorkspaceLayout>

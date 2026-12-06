@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
@@ -22,6 +23,7 @@ import { CyberSidebar } from './CyberSidebar';
 import { CyberNotchDock } from './CyberNotchDock';
 import { CyberFooter } from './CyberFooter';
 import { MatrixRainBg } from './MatrixRainBg';
+import { CyberGlobe3D } from './CyberGlobe3D';
 
 export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -46,7 +48,7 @@ export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', childre
 
   return (
     <div className="min-h-screen bg-[#02050d] cyber-grid-bg text-slate-100 flex flex-col relative">
-      <MatrixRainBg opacity={0.09} />
+      <MatrixRainBg opacity={0.1} />
       <CyberSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
       {/* Mobile Top Header */}
@@ -119,28 +121,45 @@ export function WorkspaceLayout({ title, eyebrow = 'CYBERSHIELD // OPS', childre
 
       {/* Main Content Area shifted cleanly beside floating sidebar on desktop */}
       <div
-        className={`flex-1 flex flex-col transition-[padding] duration-300 ${
+        className={`relative z-10 flex-1 flex flex-col transition-[padding] duration-300 ease-out ${
           sidebarOpen ? 'lg:pl-[304px]' : 'lg:pl-[118px]'
         }`}
       >
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-7 pb-10">
+        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-10">
           {title && (
-            <div className="mb-7 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-cyan-500/15 pb-5">
-              <div>
-                <p className="text-[11px] font-mono-cyber tracking-[0.2em] uppercase text-cyan-400">
-                  {eyebrow}
-                </p>
-                <h1 className="text-2xl sm:text-3xl font-display font-bold text-white mt-1">
-                  {title}
-                </h1>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-500/20 pb-5"
+            >
+              <div className="flex items-center gap-4">
+                <div className="hidden sm:block w-16 h-16 rounded-2xl bg-slate-950/75 border border-cyan-500/30 overflow-hidden shrink-0 shadow-[0_0_24px_rgba(34,211,238,0.18)]">
+                  <CyberGlobe3D />
+                </div>
+                <div>
+                  <p className="text-[11px] font-mono-cyber tracking-[0.2em] uppercase text-cyan-400">
+                    {eyebrow}
+                  </p>
+                  <h1 className="text-2xl sm:text-3xl font-display font-bold text-white mt-1">
+                    {title}
+                  </h1>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono-cyber text-slate-400">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/80 border border-cyan-500/25 text-xs font-mono-cyber text-slate-300 self-start sm:self-auto">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                {user ? `SESSION: ${user.email}` : 'MODE: GUEST_SANDBOX'}
+                {user ? `NODE: ${user.email}` : 'MODE: GUEST_SANDBOX'}
               </div>
-            </div>
+            </motion.div>
           )}
-          {children}
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
         </main>
 
         <div className="pb-24">
