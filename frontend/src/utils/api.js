@@ -17,23 +17,30 @@ export function setStoredToken(token) {
 }
 
 let cachedMode = null;
+let inflightModeCheck = null;
 
 async function isEphemeralBackend() {
   if (cachedMode !== null) return cachedMode;
-  try {
-    const res = await fetch(HEALTH_URL);
-    const ct = res.headers.get('content-type') || '';
-    if (!res.ok || !ct.includes('application/json')) {
+  if (inflightModeCheck) return inflightModeCheck;
+  inflightModeCheck = (async () => {
+    try {
+      const res = await fetch(HEALTH_URL);
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) {
+        cachedMode = true;
+        return true;
+      }
+      const data = await res.json();
+      cachedMode = data?.database_mode === 'serverless_ephemeral_mongomock';
+      return cachedMode;
+    } catch {
       cachedMode = true;
       return true;
+    } finally {
+      inflightModeCheck = null;
     }
-    const data = await res.json();
-    cachedMode = data?.database_mode === 'serverless_ephemeral_mongomock';
-    return cachedMode;
-  } catch {
-    cachedMode = true;
-    return true;
-  }
+  })();
+  return inflightModeCheck;
 }
 
 async function request(path, options = {}, fallbackFn = null, { stateful = false } = {}) {

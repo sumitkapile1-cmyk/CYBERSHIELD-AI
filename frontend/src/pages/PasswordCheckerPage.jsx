@@ -1,9 +1,26 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Eye, EyeOff, KeyRound, Lock, ShieldCheck, XCircle } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Eye, EyeOff, KeyRound, Lock, RefreshCw, ShieldCheck, XCircle } from 'lucide-react';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
 import { TiltCard3D } from '../components/TiltCard3D';
 import { api } from '../utils/api';
+
+const PASSPHRASE_WORDS = [
+  'Cobalt', 'Lantern', 'Orbit', 'Matrix', 'Vertex', 'Cipher', 'Quantum', 'Falcon',
+  'Horizon', 'Nebula', 'Glacier', 'Vector', 'Beacon', 'Shield', 'Prism', 'Nova',
+];
+
+function generateSecurePassphrase() {
+  const bytes = new Uint32Array(5);
+  crypto.getRandomValues(bytes);
+  const w1 = PASSPHRASE_WORDS[bytes[0] % PASSPHRASE_WORDS.length];
+  const w2 = PASSPHRASE_WORDS[bytes[1] % PASSPHRASE_WORDS.length];
+  const w3 = PASSPHRASE_WORDS[bytes[2] % PASSPHRASE_WORDS.length];
+  const num = (bytes[3] % 90) + 10;
+  const syms = '!@#$%^&*';
+  const sym = syms[bytes[4] % syms.length];
+  return `${w1}-${w2}-${w3}-${num}${sym}`;
+}
 
 const STRENGTH_COLORS = {
   Weak: 'from-rose-500 to-red-600 text-rose-300 border-rose-500/40 bg-rose-500/15',
@@ -17,16 +34,39 @@ export function PasswordCheckerPage() {
   const [showPw, setShowPw] = useState(false);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleCheck = async (e) => {
-    e.preventDefault();
-    if (!password) return;
+  const runEvaluation = async (candidate) => {
+    if (!candidate) return;
     setLoading(true);
     try {
-      const res = await api.checkPassword({ password });
+      const res = await api.checkPassword({ password: candidate });
       setResult(res);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCheck = async (e) => {
+    e.preventDefault();
+    await runEvaluation(password);
+  };
+
+  const handleGenerate = async () => {
+    const generated = generateSecurePassphrase();
+    setPassword(generated);
+    setShowPw(true);
+    await runEvaluation(generated);
+  };
+
+  const handleCopy = async () => {
+    if (!password) return;
+    try {
+      await navigator.clipboard.writeText(password);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore
     }
   };
 
@@ -78,6 +118,25 @@ export function PasswordCheckerPage() {
                   {loading ? 'Evaluating...' : 'Analyze Strength'}
                 </button>
               </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={handleGenerate}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-xs font-mono-cyber text-cyan-200 hover:bg-cyan-500/25 transition cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Generate Cryptographic Passphrase
+              </button>
+              {password && (
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono-cyber text-slate-200 hover:border-cyan-400/40 transition cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? 'Copied!' : 'Copy'}
+                </button>
+              )}
             </div>
           </form>
         </TiltCard3D>

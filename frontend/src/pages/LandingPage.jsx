@@ -89,10 +89,35 @@ const STEPS = [
 
 export function LandingPage() {
   const [stats, setStats] = useState(null);
+  const [quickMode, setQuickMode] = useState('message');
+  const [quickInput, setQuickInput] = useState(
+    'URGENT: Your bank account is suspended! Verify KYC immediately at http://192.168.10.22/kyc-verify.xyz or reply with OTP.'
+  );
+  const [quickReport, setQuickReport] = useState(null);
+  const [quickLoading, setQuickLoading] = useState(false);
+  const [quickError, setQuickError] = useState('');
 
   useEffect(() => {
     api.getPublicStats().then(setStats).catch(() => setStats(null));
   }, []);
+
+  const runQuickScan = async (e) => {
+    e.preventDefault();
+    if (!quickInput.trim()) return;
+    setQuickError('');
+    setQuickLoading(true);
+    try {
+      const res =
+        quickMode === 'url'
+          ? await api.scanUrl({ url: quickInput.trim() })
+          : await api.scanMessage({ channel: 'sms', message: quickInput.trim() });
+      setQuickReport(res);
+    } catch (err) {
+      setQuickError(err.message || 'Scan failed.');
+    } finally {
+      setQuickLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#02050d] cyber-grid-bg text-slate-100 flex flex-col relative">
@@ -263,6 +288,109 @@ export function LandingPage() {
           </motion.div>
         </section>
 
+        {/* Instant Live Threat Analyzer Sandbox */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+          <TiltCard3D maxTilt={2} className="glass-panel cyber-hud-corners rounded-2xl p-6 sm:p-8 border border-violet-500/30">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+              <div>
+                <p className="text-xs font-mono-cyber uppercase text-violet-400">
+                  LIVE INTERACTIVE SANDBOX
+                </p>
+                <h2 className="text-2xl font-display font-bold text-white mt-1">
+                  Test Real-Time Threat Detection Right Now
+                </h2>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuickMode('message');
+                    setQuickInput(
+                      'URGENT: Your bank account is suspended! Verify KYC immediately at http://192.168.10.22/kyc-verify.xyz or reply with OTP.'
+                    );
+                    setQuickReport(null);
+                  }}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-mono-cyber cursor-pointer transition ${
+                    quickMode === 'message'
+                      ? 'bg-cyan-500/20 border border-cyan-400/50 text-cyan-200'
+                      : 'bg-slate-900 border border-slate-800 text-slate-300'
+                  }`}
+                >
+                  Scam Message Mode
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuickMode('url');
+                    setQuickInput('http://paypa1-secure.xyz/login?redirect=https://evil.top');
+                    setQuickReport(null);
+                  }}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-mono-cyber cursor-pointer transition ${
+                    quickMode === 'url'
+                      ? 'bg-violet-500/20 border border-violet-400/50 text-violet-200'
+                      : 'bg-slate-900 border border-slate-800 text-slate-300'
+                  }`}
+                >
+                  URL Scanner Mode
+                </button>
+              </div>
+            </div>
+
+            <form onSubmit={runQuickScan} className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                value={quickInput}
+                onChange={(e) => setQuickInput(e.target.value)}
+                placeholder={quickMode === 'url' ? 'Enter a URL to inspect...' : 'Paste a suspicious SMS or email...'}
+                className="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm font-mono-cyber text-white outline-none focus:border-cyan-400"
+              />
+              <button
+                type="submit"
+                disabled={quickLoading}
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-bold text-sm hover:shadow-[0_0_24px_rgba(34,211,238,0.45)] transition disabled:opacity-60 cursor-pointer shrink-0"
+              >
+                {quickLoading ? 'Analyzing...' : 'Run Live Scan'}
+              </button>
+            </form>
+
+            {quickError && <p className="text-xs font-mono-cyber text-rose-400 mt-3">{quickError}</p>}
+
+            {quickReport && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-5 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/30 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-white">{quickReport.verdict_label}</span>
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-mono-cyber font-bold ${
+                      quickReport.risk_score >= 55
+                        ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    }`}
+                  >
+                    RISK SCORE: {quickReport.risk_score}/100 ({quickReport.risk_level})
+                  </span>
+                </div>
+                <p className="text-xs text-slate-300">{quickReport.explanation}</p>
+                {quickReport.findings?.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {quickReport.findings.map((f, i) => (
+                      <span
+                        key={i}
+                        className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono-cyber text-cyan-200"
+                      >
+                        [{f.severity}] {f.title}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </TiltCard3D>
+        </section>
+
         {/* 3D Tilt Features Grid */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
           <div className="mb-10 max-w-2xl">
@@ -332,6 +460,50 @@ export function LandingPage() {
                   <p className="text-sm text-slate-300 mt-2 leading-relaxed">{item.desc}</p>
                 </TiltCard3D>
               </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Security & AI Architecture Matrix */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div className="mb-8">
+            <p className="text-xs font-mono-cyber tracking-[0.2em] uppercase text-cyan-400">
+              ENGINEERING GUARANTEES
+            </p>
+            <h2 className="text-3xl font-display font-bold text-white mt-2">
+              Explainable AI &amp; Privacy-First Architecture
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                tag: 'ZERO-EXECUTION',
+                title: 'Static URL Inspection',
+                desc: 'Analyzes punycode, typosquatting, open redirects & IP literals without ever visiting target sites.',
+              },
+              {
+                tag: 'ZERO-STORAGE',
+                title: 'Private Password Lab',
+                desc: 'Entropy, breach-list & crack-time checks run strictly in-memory—never stored or logged.',
+              },
+              {
+                tag: 'HYBRID ML + RULES',
+                title: 'Transparent Scoring',
+                desc: 'Combines TF-IDF NLP classification with deterministic rules and honest inconclusive notices.',
+              },
+              {
+                tag: 'JWT + RBAC',
+                title: 'Hardened API Security',
+                desc: 'Bcrypt password hashing, SlowAPI rate limiting, strict user isolation & admin RBAC.',
+              },
+            ].map((item) => (
+              <TiltCard3D key={item.tag} className="glass-panel rounded-2xl p-5 border border-cyan-500/20">
+                <span className="text-[10px] font-mono-cyber px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">
+                  {item.tag}
+                </span>
+                <h3 className="font-display font-bold text-base text-white mt-3">{item.title}</h3>
+                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">{item.desc}</p>
+              </TiltCard3D>
             ))}
           </div>
         </section>

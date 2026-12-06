@@ -287,3 +287,35 @@ def test_admin_permissions_and_routes(client: TestClient):
     health = client.get("/api/v1/admin/health", headers={"Authorization": f"Bearer {admin_token}"})
     assert health.status_code == 200
     assert health.json()["database"]["status"] == "connected"
+
+    # Admin create & delete educational article
+    created = client.post(
+        "/api/v1/admin/articles",
+        json={
+            "title": "Zero-Day Phishing Defense Guide",
+            "category": "phishing",
+            "summary": "Practical steps to defend against zero-day phishing links.",
+            "content": "Never click unverified links in messages. Always verify domains manually and enable hardware passkeys.",
+            "read_time_minutes": 3,
+            "key_takeaways": ["Use passkeys", "Verify domains"],
+        },
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+    assert created.status_code == 201
+    art_id = created.json()["id"]
+    deleted = client.delete(
+        f"/api/v1/admin/articles/{art_id}",
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+    assert deleted.status_code == 200
+
+
+def test_advanced_url_attack_vectors(client: TestClient):
+    punycode = client.post("/api/v1/scans/url", json={"url": "https://xn--pypal-4ve.com/login"})
+    assert punycode.status_code == 200
+    assert punycode.json()["risk_score"] >= 30
+
+    userinfo = client.post("/api/v1/scans/url", json={"url": "https://google.com@evil-login.xyz/auth"})
+    assert userinfo.status_code == 200
+    assert userinfo.json()["risk_score"] >= 60
+    assert userinfo.json()["risk_level"] in ("High", "Critical")

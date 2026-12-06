@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertOctagon,
   AlertTriangle,
   Bot,
+  Check,
   CheckCircle2,
+  Copy,
   Cpu,
   Info,
   ShieldAlert,
@@ -50,10 +53,30 @@ const SOURCE_LABELS = {
 
 export function ScanReportView({ report }) {
   const navigate = useNavigate();
+  const [copied, setCopied] = useState(false);
   if (!report) return null;
 
   const theme = RISK_THEME[report.risk_level] || RISK_THEME.Low;
   const Icon = theme.icon;
+
+  const handleCopyReport = async () => {
+    const summary = [
+      `CYBERSHIELD AI — THREAT REPORT`,
+      `Target: ${report.target_summary}`,
+      `Risk Score: ${report.risk_score}/100 (${report.risk_level})`,
+      `Verdict: ${report.verdict_label}`,
+      `Explanation: ${report.explanation}`,
+      `Indicators:`,
+      ...(report.findings || []).map((f) => `- [${f.severity}] ${f.title}: ${f.detail}`),
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard restrictions
+    }
+  };
 
   return (
     <motion.div
@@ -199,16 +222,26 @@ export function ScanReportView({ report }) {
 
           <div className="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-[11px] text-slate-400 max-w-xl">{report.disclaimer}</p>
-            {report.id && (
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => navigate(`/assistant?scanId=${report.id}`)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-mono-cyber font-semibold hover:bg-cyan-500/25 transition shrink-0 cursor-pointer"
+                onClick={handleCopyReport}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono-cyber hover:border-cyan-400/50 transition cursor-pointer"
               >
-                <Bot className="w-4 h-4" />
-                Ask AI About This Report
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? 'Copied!' : 'Copy Report'}
               </button>
-            )}
+              {report.id && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/assistant?scanId=${report.id}`)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-mono-cyber font-semibold hover:bg-cyan-500/25 transition cursor-pointer"
+                >
+                  <Bot className="w-4 h-4" />
+                  Ask AI About This Report
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </TiltCard3D>

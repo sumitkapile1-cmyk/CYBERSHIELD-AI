@@ -34,7 +34,22 @@
 
 ---
 
-## 2. Technology Stack
+## 2. System Architecture
+
+```mermaid
+flowchart LR
+    U["User Browser (React 19 + Three.js 3D + Tailwind)"] -->|"REST API /api/v1"| API["FastAPI Backend + SlowAPI Rate Limiter"]
+    API -->|"JWT + Bcrypt Auth"| AUTH["RBAC Auth & User Profile"]
+    API -->|"Hybrid Scoring"| SCAM["TF-IDF + LogisticRegression + Rules"]
+    API -->|"Zero-Visit Static Checks"| URL["URL & Phishing Heuristic Engine"]
+    API -->|"In-Memory Only"| PW["Entropy & Breach Checker"]
+    API -->|"Gemini / OpenAI / Fallback"| AI["AI Cybersecurity Assistant"]
+    API -->|"Async Motor Driver"| DB[("MongoDB")]
+```
+
+---
+
+## 3. Technology Stack
 
 - **Frontend:** React 19, Vite 6, Tailwind CSS v4, React Router v7, Framer Motion, Recharts, Lucide Icons
 - **Backend:** Python 3.13, FastAPI, Uvicorn, Pydantic v2, SlowAPI rate limiting, PyJWT, Bcrypt
