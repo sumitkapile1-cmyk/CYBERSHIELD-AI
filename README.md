@@ -1,5 +1,14 @@
 # CYBERSHIELD AI — Autonomous AI Cybersecurity Platform
 
+![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/Frontend-React_19_+_Three.js-22D3EE?style=flat-square&logo=react&logoColor=black)
+![Security](https://img.shields.io/badge/Security-OWASP_Headers_%7C_JWT_%7C_Bcrypt-10B981?style=flat-square)
+![Live](https://img.shields.io/badge/Live-Vercel-000000?style=flat-square&logo=vercel)
+
+**Live Platform:** https://frontend-iota-beryl-14.vercel.app  
+**API Docs (Swagger):** https://frontend-iota-beryl-14.vercel.app/docs
+
 **CYBERSHIELD AI** is a full-stack, AI-powered cybersecurity platform built to help everyday users and beginners detect online scams, phishing attacks, deceptive URLs, fake login indicators, and weak passwords—with explainable risk scoring and zero-execution safety guarantees.
 
 ---

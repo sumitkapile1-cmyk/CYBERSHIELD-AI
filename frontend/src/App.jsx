@@ -4,6 +4,7 @@ import { Shield } from 'lucide-react';
 import { AuthProvider } from './hooks/useAuth';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { CyberTransitionProvider } from './components/CyberTransition';
+import { CyberScrollHUD } from './components/CyberScrollHUD';
 import { LandingPage } from './pages/LandingPage';
 
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })));
@@ -91,6 +92,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <CyberScrollHUD />
         <CyberTransitionProvider>
           <AppRoutes />
         </CyberTransitionProvider>

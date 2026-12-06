@@ -81,6 +81,24 @@ export function CyberGlobe3D({ className = '' }) {
     const ring2 = createRing(2.18, 0xa855f7, -Math.PI / 3.2, -0.5);
     const ring3 = createRing(2.38, 0x10b981, Math.PI / 5, 0.9);
 
+    // 4B. Volumetric Expanding 4D Pulse Wave Rings
+    const pulseGeo = new THREE.RingGeometry(1.18, 1.24, 64);
+    const pulseMat = new THREE.MeshBasicMaterial({
+      color: 0x22d3ee,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.55,
+    });
+    const pulseWave = new THREE.Mesh(pulseGeo, pulseMat);
+    pulseWave.rotation.x = Math.PI / 2.4;
+    rootGroup.add(pulseWave);
+
+    // Orbiting Threat-Intercept Beacon Nodes
+    const beaconGeo = new THREE.SphereGeometry(0.065, 12, 12);
+    const beaconMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+    const beacon = new THREE.Mesh(beaconGeo, beaconMat);
+    rootGroup.add(beacon);
+
     // 5. Floating 3D Threat-Telemetry Particle Field
     const particleCount = 190;
     const positions = new Float32Array(particleCount * 3);
@@ -168,6 +186,17 @@ export function CyberGlobe3D({ className = '' }) {
         ring3.rotation.y += 0.005;
         particles.rotation.y += 0.0015;
         rootGroup.position.y = Math.sin(t * 1.4) * 0.06;
+
+        // 4D Volumetric Pulse Wave & Orbiting Beacon
+        const pulseCycle = (t * 0.55) % 1;
+        const s = 1 + pulseCycle * 1.35;
+        pulseWave.scale.set(s, s, 1);
+        pulseMat.opacity = (1 - pulseCycle) * 0.55;
+        beacon.position.set(
+          Math.cos(t * 1.6) * 1.95,
+          Math.sin(t * 1.1) * 0.85,
+          Math.sin(t * 1.6) * 1.95
+        );
       }
 
       rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.05;
@@ -188,6 +217,10 @@ export function CyberGlobe3D({ className = '' }) {
       innerMat.dispose();
       shieldGeo.dispose();
       shieldMat.dispose();
+      pulseGeo.dispose();
+      pulseMat.dispose();
+      beaconGeo.dispose();
+      beaconMat.dispose();
       pGeo.dispose();
       pMat.dispose();
       renderer.dispose();

@@ -1,0 +1,9 @@
+{
+  "name": "CYBERSHIELD AI — Autonomous Threat Intelligence Platform",
+  "short_name": "CYBERSHIELD",
+  "description": "AI-powered cybersecurity platform for scam detection, static URL scanning, phishing defense, and password security.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#02050d",
+  "theme_color": "#22d3ee"
+}

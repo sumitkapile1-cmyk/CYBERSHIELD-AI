@@ -18,10 +18,11 @@ from app.main import app
 
 @pytest.fixture(scope="module")
 def client():
-    from pymongo import MongoClient
-    mc = MongoClient(os.environ.get("MONGODB_URI", "mongodb://127.0.0.1:27017"))
-    mc.drop_database("cybershield_ai_test")
-    mc.close()
+    if not os.environ.get("ALLOW_INMEMORY_DB"):
+        from pymongo import MongoClient
+        mc = MongoClient(os.environ.get("MONGODB_URI", "mongodb://127.0.0.1:27017"))
+        mc.drop_database("cybershield_ai_test")
+        mc.close()
     with TestClient(app) as c:
         yield c
     if db_manager.client is not None:
@@ -34,6 +35,9 @@ def test_health_and_database_connectivity(client: TestClient):
     data = res.json()
     assert data["status"] == "ok"
     assert data["database_connected"] is True
+    assert res.headers.get("x-content-type-options") == "nosniff"
+    assert res.headers.get("x-frame-options") == "DENY"
+    assert res.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
 
 
 def test_register_login_and_auth_protection(client: TestClient):

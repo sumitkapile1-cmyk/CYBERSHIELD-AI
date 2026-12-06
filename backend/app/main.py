@@ -45,11 +45,16 @@ def create_app() -> FastAPI:
     )
 
     @app.middleware("http")
-    async def ensure_db_initialized(request: Request, call_next):
+    async def ensure_db_and_security_headers(request: Request, call_next):
         if db_manager.db is None:
             await connect_to_mongo()
             await seed_initial_data(get_database())
-        return await call_next(request)
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        return response
 
     @app.exception_handler(RateLimitExceeded)
     async def rate_limit_handler(request: Request, exc: RateLimitExceeded) -> JSONResponse:

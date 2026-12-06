@@ -9,7 +9,9 @@ import {
   CheckCircle2,
   Copy,
   Cpu,
+  Download,
   Info,
+  Printer,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
@@ -76,6 +78,16 @@ export function ScanReportView({ report }) {
     } catch {
       // ignore clipboard restrictions
     }
+  };
+
+  const handleDownloadJson = () => {
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cybershield-${report.scan_type}-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -176,7 +188,17 @@ export function ScanReportView({ report }) {
               <div className="grid gap-3">
                 {report.findings.map((f, idx) => {
                   const fTheme = RISK_THEME[f.severity] || RISK_THEME.Medium;
-                  return (
+                  const handleDownloadJson = () => {
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cybershield-${report.scan_type}-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
                     <motion.div
                       key={idx}
                       initial={{ opacity: 0, x: -10 }}
@@ -230,6 +252,22 @@ export function ScanReportView({ report }) {
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied!' : 'Copy Report'}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadJson}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono-cyber hover:border-violet-400/50 transition cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                JSON
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono-cyber hover:border-emerald-400/50 transition cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                PDF
               </button>
               {report.id && (
                 <button
