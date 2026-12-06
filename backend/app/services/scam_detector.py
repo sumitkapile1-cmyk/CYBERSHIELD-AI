@@ -1,10 +1,17 @@
 """Hybrid AI + NLP + Rule-Based Scam Message Detector."""
+from collections import Counter
 from datetime import datetime, timezone
+import math
 import re
 from typing import Dict, List, Tuple
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
+
+try:
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import Pipeline
+    HAS_SKLEARN = True
+except ImportError:
+    HAS_SKLEARN = False
 
 from app.core.config import get_settings
 from app.models.schemas import (
@@ -82,27 +89,72 @@ _SUSPICIOUS_TLDS = (".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click",
 _IP_URL_REGEX = re.compile(r"https?://\d{1,3}(?:\.\d{1,3}){3}", re.IGNORECASE)
 
 
+class _PurePythonNaiveBayes:
+    """Lightweight unigram+bigram Naive Bayes fallback when scikit-learn isn't bundled."""
+
+    def __init__(self) -> None:
+        self.class_counts: Counter = Counter()
+        self.token_counts: Dict[int, Counter] = {0: Counter(), 1: Counter()}
+        self.vocab: set = set()
+
+    def _tokens(self, text: str) -> List[str]:
+        words = re.findall(r"[a-z0-9]+", text.lower())
+        bigrams = [f"{words[i]}_{words[i + 1]}" for i in range(len(words) - 1)]
+        return words + bigrams
+
+    def fit(self, texts: List[str], labels: List[int]) -> None:
+        for text, label in zip(texts, labels):
+            self.class_counts[label] += 1
+            for tok in self._tokens(text):
+                self.token_counts[label][tok] += 1
+                self.vocab.add(tok)
+
+    def predict_proba(self, texts: List[str]) -> List[List[float]]:
+        v = max(len(self.vocab), 1)
+        total_docs = sum(self.class_counts.values()) or 1
+        totals = {c: sum(self.token_counts[c].values()) for c in (0, 1)}
+        results = []
+        for text in texts:
+            toks = self._tokens(text)
+            log_probs = {}
+            for c in (0, 1):
+                lp = math.log((self.class_counts[c] + 1) / (total_docs + 2))
+                for tok in toks:
+                    lp += math.log((self.token_counts[c][tok] + 1) / (totals[c] + v))
+                log_probs[c] = lp
+            m = max(log_probs[0], log_probs[1])
+            p0 = math.exp(log_probs[0] - m)
+            p1 = math.exp(log_probs[1] - m)
+            s = p0 + p1
+            results.append([p0 / s, p1 / s])
+        return results
+
+
 class ScamMessageAnalyzer:
     """Combines an NLP TF-IDF classifier with deterministic cybersecurity rule checks."""
 
     def __init__(self) -> None:
         texts = [t for t, _ in _TRAINING_SAMPLES]
         labels = [y for _, y in _TRAINING_SAMPLES]
-        self.pipeline: Pipeline = Pipeline(
-            [
-                (
-                    "tfidf",
-                    TfidfVectorizer(
-                        lowercase=True,
-                        ngram_range=(1, 2),
-                        max_features=2500,
-                        sublinear_tf=True,
+        if HAS_SKLEARN:
+            self.pipeline = Pipeline(
+                [
+                    (
+                        "tfidf",
+                        TfidfVectorizer(
+                            lowercase=True,
+                            ngram_range=(1, 2),
+                            max_features=2500,
+                            sublinear_tf=True,
+                        ),
                     ),
-                ),
-                ("clf", LogisticRegression(C=1.8, max_iter=500)),
-            ]
-        )
-        self.pipeline.fit(texts, labels)
+                    ("clf", LogisticRegression(C=1.8, max_iter=500)),
+                ]
+            )
+            self.pipeline.fit(texts, labels)
+        else:
+            self.pipeline = _PurePythonNaiveBayes()
+            self.pipeline.fit(texts, labels)
 
     def _classify_risk_level(self, score: int) -> RiskLevel:
         if score >= 80:

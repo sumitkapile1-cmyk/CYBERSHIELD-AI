@@ -44,6 +44,13 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.middleware("http")
+    async def ensure_db_initialized(request: Request, call_next):
+        if db_manager.db is None:
+            await connect_to_mongo()
+            await seed_initial_data(get_database())
+        return await call_next(request)
+
     @app.exception_handler(RateLimitExceeded)
     async def rate_limit_handler(request: Request, exc: RateLimitExceeded) -> JSONResponse:
         return JSONResponse(
@@ -58,6 +65,7 @@ def create_app() -> FastAPI:
             "app": settings.APP_NAME,
             "version": settings.APP_VERSION,
             "database_connected": db_manager.is_connected,
+            "database_mode": db_manager.mode,
         }
 
     api_prefix = "/api/v1"

@@ -198,6 +198,15 @@
   border-bottom-color: #22d3ee;
 }
 
+.cyber-input-box input:-webkit-autofill,
+.cyber-input-box input:-webkit-autofill:hover,
+.cyber-input-box input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #070b15 inset !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #22d3ee;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 .cyber-input-box label {
   position: absolute;
   top: 56%;
